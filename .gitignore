@@ -47,5 +47,4 @@ nbdist/
 !*/build/*.xml
 application-druid.yml
 # 项目排除路径
-/lotus-ui/
 /node_modules/

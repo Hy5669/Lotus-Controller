@@ -16,16 +16,7 @@ public class LotusApplication
     {
         // System.setProperty("spring.devtools.restart.enabled", "false");
         SpringApplication.run(LotusApplication.class, args);
-        System.out.println("(♥◠‿◠)ﾉﾞ  荷叶点评启动成功   �?´ڡ`�?�? \n" +
-                " .-------.       ____     __        \n" +
-                " |  _ _   \\      \\   \\   /  /    \n" +
-                " | ( ' )  |       \\  _. /  '       \n" +
-                " |(_ o _) /        _( )_ .'         \n" +
-                " | (_,_).' __  ___(_ o _)'          \n" +
-                " |  |\\ \\  |  ||   |(_,_)'         \n" +
-                " |  | \\ `'   /|   `-'  /           \n" +
-                " |  |  \\    /  \\      /           \n" +
-                " ''-'   `'-'    `-..-'              ");
+        System.out.println("(♥♥♥♥♥♥♥♥♥♥ 荷叶点评启动成功 ♥♥♥♥♥♥♥♥♥♥  \n" );
     }
 }
 
