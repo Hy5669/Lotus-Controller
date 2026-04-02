@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lotus.system.mapper.SeckillVoucherMapper">
+    
+    <resultMap type="SeckillVoucher" id="SeckillVoucherResult">
+        <result property="voucherId"    column="voucher_id"    />
+        <result property="stock"    column="stock"    />
+        <result property="beginTime"    column="begin_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSeckillVoucherVo">
+        select voucher_id, stock, begin_time, end_time, create_by, create_time, update_by, update_time from tb_seckill_voucher
+    </sql>
+
+    <select id="selectSeckillVoucherList" parameterType="SeckillVoucher" resultMap="SeckillVoucherResult">
+        <include refid="selectSeckillVoucherVo"/>
+        <where>  
+            <if test="stock != null "> and stock = #{stock}</if>
+            <if test="beginTime != null "> and begin_time = #{beginTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSeckillVoucherByVoucherId" parameterType="Long" resultMap="SeckillVoucherResult">
+        <include refid="selectSeckillVoucherVo"/>
+        where voucher_id = #{voucherId}
+    </select>
+
+    <insert id="insertSeckillVoucher" parameterType="SeckillVoucher">
+        insert into tb_seckill_voucher
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="voucherId != null">voucher_id,</if>
+            <if test="stock != null">stock,</if>
+            <if test="beginTime != null">begin_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="voucherId != null">#{voucherId},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="beginTime != null">#{beginTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSeckillVoucher" parameterType="SeckillVoucher">
+        update tb_seckill_voucher
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="beginTime != null">begin_time = #{beginTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where voucher_id = #{voucherId}
+    </update>
+
+    <delete id="deleteSeckillVoucherByVoucherId" parameterType="Long">
+        delete from tb_seckill_voucher where voucher_id = #{voucherId}
+    </delete>
+
+    <delete id="deleteSeckillVoucherByVoucherIds" parameterType="String">
+        delete from tb_seckill_voucher where voucher_id in 
+        <foreach item="voucherId" collection="array" open="(" separator="," close=")">
+            #{voucherId}
+        </foreach>
+    </delete>
+
+    <update id="deductStock">
+        update tb_seckill_voucher
+        set stock = stock - 1
+        where voucher_id = #{voucherId}
+          and stock > 0
+    </update>
+</mapper>
+

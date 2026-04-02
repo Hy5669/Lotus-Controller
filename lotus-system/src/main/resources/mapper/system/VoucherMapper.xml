@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lotus.system.mapper.VoucherMapper">
+    
+    <resultMap type="Voucher" id="VoucherResult">
+        <result property="voucherId"    column="voucher_id"    />
+        <result property="shopId"    column="shop_id"    />
+        <result property="title"    column="title"    />
+        <result property="subTitle"    column="sub_title"    />
+        <result property="rules"    column="rules"    />
+        <result property="payValue"    column="pay_value"    />
+        <result property="actualValue"    column="actual_value"    />
+        <result property="type"    column="type"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectVoucherVo">
+        select voucher_id, shop_id, title, sub_title, rules, pay_value, actual_value, type, status, create_by, create_time, update_by, update_time from tb_voucher
+    </sql>
+
+    <select id="selectVoucherList" parameterType="Voucher" resultMap="VoucherResult">
+        <include refid="selectVoucherVo"/>
+        <where>  
+            <if test="shopId != null "> and shop_id = #{shopId}</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="subTitle != null  and subTitle != ''"> and sub_title = #{subTitle}</if>
+            <if test="rules != null  and rules != ''"> and rules = #{rules}</if>
+            <if test="payValue != null "> and pay_value = #{payValue}</if>
+            <if test="actualValue != null "> and actual_value = #{actualValue}</if>
+            <if test="type != null "> and type = #{type}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectVoucherByVoucherId" parameterType="Long" resultMap="VoucherResult">
+        <include refid="selectVoucherVo"/>
+        where voucher_id = #{voucherId}
+    </select>
+
+    <insert id="insertVoucher" parameterType="Voucher" useGeneratedKeys="true" keyProperty="voucherId">
+        insert into tb_voucher
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="shopId != null">shop_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="subTitle != null">sub_title,</if>
+            <if test="rules != null">rules,</if>
+            <if test="payValue != null">pay_value,</if>
+            <if test="actualValue != null">actual_value,</if>
+            <if test="type != null">type,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="shopId != null">#{shopId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="subTitle != null">#{subTitle},</if>
+            <if test="rules != null">#{rules},</if>
+            <if test="payValue != null">#{payValue},</if>
+            <if test="actualValue != null">#{actualValue},</if>
+            <if test="type != null">#{type},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVoucher" parameterType="Voucher">
+        update tb_voucher
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="shopId != null">shop_id = #{shopId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="subTitle != null">sub_title = #{subTitle},</if>
+            <if test="rules != null">rules = #{rules},</if>
+            <if test="payValue != null">pay_value = #{payValue},</if>
+            <if test="actualValue != null">actual_value = #{actualValue},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where voucher_id = #{voucherId}
+    </update>
+
+    <delete id="deleteVoucherByVoucherId" parameterType="Long">
+        delete from tb_voucher where voucher_id = #{voucherId}
+    </delete>
+
+    <delete id="deleteVoucherByVoucherIds" parameterType="String">
+        delete from tb_voucher where voucher_id in 
+        <foreach item="voucherId" collection="array" open="(" separator="," close=")">
+            #{voucherId}
+        </foreach>
+    </delete>
+</mapper>
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lotus.system.mapper.VoucherOrderMapper">
+
+    <insert id="insertVoucherOrder" parameterType="VoucherOrder">
+        insert into tb_voucher_order
+        (order_id, user_id, voucher_id, pay_type, status, create_by, create_time, update_by, update_time)
+        values
+        (#{orderId}, #{userId}, #{voucherId}, #{payType}, #{status}, #{createBy}, #{createTime}, #{updateBy}, #{updateTime})
+    </insert>
+
+    <select id="countByUserIdAndVoucherId" resultType="int">
+        select count(1)
+        from tb_voucher_order
+        where user_id = #{userId}
+          and voucher_id = #{voucherId}
+    </select>
+
+</mapper>
+
+
