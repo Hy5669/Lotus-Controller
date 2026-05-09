@@ -31,7 +31,7 @@ import com.lotus.common.utils.StringUtils;
 import com.lotus.common.utils.ip.IpUtils;
 import com.lotus.framework.manager.AsyncManager;
 import com.lotus.framework.manager.factory.AsyncFactory;
-import com.lotus.system.domain.SysOperLog;
+import com.lotus.common.core.domain.entity.SysOperLog;
 
 /**
  * 操作日志记录处理

@@ -24,7 +24,7 @@ import com.lotus.common.core.page.TableDataInfo;
 import com.lotus.common.enums.BusinessType;
 import com.lotus.common.utils.StringUtils;
 import com.lotus.common.utils.poi.ExcelUtil;
-import com.lotus.framework.web.service.SysPermissionService;
+import com.lotus.system.service.impl.SysPermissionService;
 import com.lotus.framework.web.service.TokenService;
 import com.lotus.system.domain.SysUserRole;
 import com.lotus.system.service.ISysDeptService;

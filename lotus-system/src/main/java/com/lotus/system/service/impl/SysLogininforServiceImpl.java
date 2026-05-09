@@ -3,7 +3,7 @@ package com.lotus.system.service.impl;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.lotus.system.domain.SysLogininfor;
+import com.lotus.common.core.domain.entity.SysLogininfor;
 import com.lotus.system.mapper.SysLogininforMapper;
 import com.lotus.system.service.ISysLogininforService;
 

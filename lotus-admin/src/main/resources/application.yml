@@ -134,3 +134,45 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+# 秒杀配置
+seckill:
+  # 消费者配置
+  consumer:
+    # 批量读取消息数量
+    batch-size: 10
+    # 轮询间隔（毫秒）
+    poll-interval: 100
+    # 最大重试次数
+    max-retry: 3
+  # 限流配置
+  rate-limit:
+    # 用户级别限流时间窗口（秒）
+    window-seconds: 60
+    # 用户级别限流阈值（每分钟最大请求数）
+    max-requests: 10
+    # 全局限流阈值（每秒最大请求数）
+    global-max-requests: 1000
+  # 降级配置
+  degrade:
+    # 队列长度阈值，超过此值系统进入降级状态
+    queue-threshold: 10000
+
+# AI配置
+ai:
+  # AI服务类型：qwen(通义千问)、baidu(文心一言)、openai(ChatGPT)
+  service-type: qwen
+  # API基础URL（通义千问）
+  api-url: https://dashscope.aliyuncs.com/api/text-generation/v1
+  # API Key（建议通过环境变量注入：${AI_API_KEY}）
+  api-key: 
+  # 模型名称
+  model-name: qwen-turbo
+  # 请求超时时间（毫秒）
+  timeout: 20000
+  # 最大重试次数
+  max-retries: 3
+  # 缓存过期时间（秒），默认1小时
+  cache-expire-seconds: 3600
+  # 缓存键前缀
+  cache-prefix: "ai:summary:"

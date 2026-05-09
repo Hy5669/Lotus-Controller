@@ -175,4 +175,47 @@ public class ShopServiceImpl implements IShopService
     {
         return ShopMapper.deleteShopByShopId(shopId);
     }
+
+    /**
+     * 统计商户总数
+     * 
+     * @return 商户数量
+     */
+    public long countAllShops() {
+        return ShopMapper.countAllShops();
+    }
+
+    /**
+     * 统计指定时间范围内新增商户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 商户数量
+     */
+    public long countNewShops(String startTime, String endTime) {
+        return ShopMapper.countNewShops(startTime, endTime);
+    }
+
+    /**
+     * 统计指定时间范围内指定状态的商户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param status 状态
+     * @return 商户数量
+     */
+    public long countByStatus(String startTime, String endTime, String status) {
+        return ShopMapper.countByStatus(startTime, endTime, status);
+    }
+
+    /**
+     * 获取指定时间范围内商户平均评分
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 平均评分
+     */
+    public double getAvgRating(String startTime, String endTime) {
+        return ShopMapper.getAvgRating(startTime, endTime);
+    }
 }

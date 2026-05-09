@@ -17,7 +17,7 @@ import com.lotus.common.core.page.TableDataInfo;
 import com.lotus.common.enums.BusinessType;
 import com.lotus.common.utils.poi.ExcelUtil;
 import com.lotus.framework.web.service.SysPasswordService;
-import com.lotus.system.domain.SysLogininfor;
+import com.lotus.common.core.domain.entity.SysLogininfor;
 import com.lotus.system.service.ISysLogininforService;
 
 /**

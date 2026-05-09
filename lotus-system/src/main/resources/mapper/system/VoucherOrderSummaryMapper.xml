@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lotus.system.mapper.VoucherOrderMapper">
+
+    <!-- 订单统计 -->
+    <select id="countOrders" resultType="long">
+        SELECT COUNT(*) FROM voucher_order 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+    </select>
+
+    <select id="countPaidOrders" resultType="long">
+        SELECT COUNT(*) FROM voucher_order 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+        AND status = 2
+    </select>
+
+    <select id="sumOrderAmount" resultType="double">
+        SELECT COALESCE(SUM(amount), 0) FROM voucher_order 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+    </select>
+
+    <select id="getPeakHour" resultType="string">
+        SELECT CONCAT(HOUR(create_time), ':00-', HOUR(create_time)+1, ':00') AS hour_range
+        FROM voucher_order
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+        GROUP BY HOUR(create_time)
+        ORDER BY COUNT(*) DESC
+        LIMIT 1
+    </select>
+</mapper>

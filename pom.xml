@@ -30,6 +30,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
+        <redisson.version>3.23.3</redisson.version>
         <!-- override dependency version -->
         <tomcat.version>9.0.112</tomcat.version>
         <logback.version>1.2.13</logback.version>
@@ -183,6 +184,13 @@
                 <version>${kaptcha.version}</version>
             </dependency>
 
+            <!-- Redisson分布式锁 -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+
             <!-- 核心模块-->
             <dependency>
                 <groupId>com.lotus</groupId>
@@ -208,10 +216,10 @@
     </dependencyManagement>
 
     <modules>
-        <module>lotus-admin</module>
+        <module>lotus-common</module>
         <module>lotus-framework</module>
         <module>lotus-system</module>
-        <module>lotus-common</module>
+        <module>lotus-admin</module>
     </modules>
     <packaging>pom</packaging>
 

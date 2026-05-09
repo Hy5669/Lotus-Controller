@@ -1,7 +1,7 @@
 package com.lotus.system.service;
 
 import java.util.List;
-import com.lotus.system.domain.SysOperLog;
+import com.lotus.common.core.domain.entity.SysOperLog;
 
 /**
  * 操作日志 服务层

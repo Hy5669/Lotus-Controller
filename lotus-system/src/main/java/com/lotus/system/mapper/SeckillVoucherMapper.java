@@ -66,4 +66,12 @@ public interface SeckillVoucherMapper
      * @return 受影响行数
      */
     public int deductStock(Long voucherId);
+
+    /**
+     * 扣减库存（悲观锁）
+     *
+     * @param voucherId 优惠券ID
+     * @return 受影响行数
+     */
+    public int decreaseStock(Long voucherId);
 }

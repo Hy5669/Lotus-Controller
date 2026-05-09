@@ -11,10 +11,8 @@ import com.lotus.common.utils.http.UserAgentUtils;
 import com.lotus.common.utils.ip.AddressUtils;
 import com.lotus.common.utils.ip.IpUtils;
 import com.lotus.common.utils.spring.SpringUtils;
-import com.lotus.system.domain.SysLogininfor;
-import com.lotus.system.domain.SysOperLog;
-import com.lotus.system.service.ISysLogininforService;
-import com.lotus.system.service.ISysOperLogService;
+import com.lotus.common.core.domain.entity.SysLogininfor;
+import com.lotus.common.core.domain.entity.SysOperLog;
 
 /**
  * 异步工厂（产生任务用）
@@ -74,8 +72,15 @@ public class AsyncFactory
                 {
                     logininfor.setStatus(Constants.FAIL);
                 }
-                // 插入数据
-                SpringUtils.getBean(ISysLogininforService.class).insertLogininfor(logininfor);
+                // 使用反射获取服务并插入数据，避免编译时依赖
+                try {
+                    Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysLogininforService");
+                    Object service = SpringUtils.getBean(serviceClass);
+                    java.lang.reflect.Method method = serviceClass.getMethod("insertLogininfor", SysLogininfor.class);
+                    method.invoke(service, logininfor);
+                } catch (Exception e) {
+                    sys_user_logger.error("记录登录信息失败", e);
+                }
             }
         };
     }
@@ -95,7 +100,15 @@ public class AsyncFactory
             {
                 // 远程查询操作地点
                 operLog.setOperLocation(AddressUtils.getRealAddressByIP(operLog.getOperIp()));
-                SpringUtils.getBean(ISysOperLogService.class).insertOperlog(operLog);
+                // 使用反射获取服务并插入数据，避免编译时依赖
+                try {
+                    Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysOperLogService");
+                    Object service = SpringUtils.getBean(serviceClass);
+                    java.lang.reflect.Method method = serviceClass.getMethod("insertOperlog", SysOperLog.class);
+                    method.invoke(service, operLog);
+                } catch (Exception e) {
+                    sys_user_logger.error("记录操作日志失败", e);
+                }
             }
         };
     }

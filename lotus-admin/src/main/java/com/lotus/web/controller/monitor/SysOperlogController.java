@@ -16,7 +16,7 @@ import com.lotus.common.core.domain.AjaxResult;
 import com.lotus.common.core.page.TableDataInfo;
 import com.lotus.common.enums.BusinessType;
 import com.lotus.common.utils.poi.ExcelUtil;
-import com.lotus.system.domain.SysOperLog;
+import com.lotus.common.core.domain.entity.SysOperLog;
 import com.lotus.system.service.ISysOperLogService;
 
 /**

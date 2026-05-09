@@ -562,4 +562,38 @@ public class SysUserServiceImpl implements ISysUserService
         }
         return successMsg.toString();
     }
+
+    /**
+     * 统计指定时间范围内新增用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countNewUsers(String startTime, String endTime) {
+        return userMapper.countNewUsers(startTime, endTime);
+    }
+
+    /**
+     * 统计指定时间范围内活跃用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countActiveUsers(String startTime, String endTime) {
+        return userMapper.countActiveUsers(startTime, endTime);
+    }
+
+    /**
+     * 统计指定时间范围内指定状态的用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param status 状态
+     * @return 用户数量
+     */
+    public long countByStatus(String startTime, String endTime, String status) {
+        return userMapper.countByStatus(startTime, endTime, status);
+    }
 }

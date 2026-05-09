@@ -75,4 +75,40 @@ public interface IVoucherService
      * @return 结果
      */
     public AjaxResult seckillVoucher(Long voucherId);
+
+    /**
+     * 统计指定时间范围内订单数量
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 订单数量
+     */
+    public long countOrders(String startTime, String endTime);
+
+    /**
+     * 统计指定时间范围内已支付订单数量
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 订单数量
+     */
+    public long countPaidOrders(String startTime, String endTime);
+
+    /**
+     * 统计指定时间范围内订单总金额
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 总金额
+     */
+    public double sumOrderAmount(String startTime, String endTime);
+
+    /**
+     * 获取订单高峰时段
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 高峰时段
+     */
+    public String getPeakHour(String startTime, String endTime);
 }

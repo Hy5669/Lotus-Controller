@@ -144,4 +144,32 @@ public interface SysUserMapper
      * @return 结果
      */
     public SysUser checkEmailUnique(String email);
+
+    /**
+     * 统计指定时间范围内新增用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countNewUsers(@Param("startTime") String startTime, @Param("endTime") String endTime);
+
+    /**
+     * 统计指定时间范围内活跃用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countActiveUsers(@Param("startTime") String startTime, @Param("endTime") String endTime);
+
+    /**
+     * 统计指定时间范围内指定状态的用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param status 状态
+     * @return 用户数量
+     */
+    public long countByStatus(@Param("startTime") String startTime, @Param("endTime") String endTime, @Param("status") String status);
 }

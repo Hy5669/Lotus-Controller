@@ -1,6 +1,8 @@
 package com.lotus.framework.web.service;
 
 import javax.annotation.Resource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,11 +24,10 @@ import com.lotus.common.utils.DateUtils;
 import com.lotus.common.utils.MessageUtils;
 import com.lotus.common.utils.StringUtils;
 import com.lotus.common.utils.ip.IpUtils;
+import com.lotus.common.utils.spring.SpringUtils;
 import com.lotus.framework.manager.AsyncManager;
 import com.lotus.framework.manager.factory.AsyncFactory;
 import com.lotus.framework.security.context.AuthenticationContextHolder;
-import com.lotus.system.service.ISysConfigService;
-import com.lotus.system.service.ISysUserService;
 
 /**
  * 登录校验方法
@@ -36,6 +37,8 @@ import com.lotus.system.service.ISysUserService;
 @Component
 public class SysLoginService
 {
+    private static final Logger log = LoggerFactory.getLogger(SysLoginService.class);
+
     @Autowired
     private TokenService tokenService;
 
@@ -44,12 +47,6 @@ public class SysLoginService
 
     @Autowired
     private RedisCache redisCache;
-    
-    @Autowired
-    private ISysUserService userService;
-
-    @Autowired
-    private ISysConfigService configService;
 
     /**
      * 登录验证
@@ -109,7 +106,7 @@ public class SysLoginService
      */
     public void validateCaptcha(String username, String code, String uuid)
     {
-        boolean captchaEnabled = configService.selectCaptchaEnabled();
+        boolean captchaEnabled = selectCaptchaEnabled();
         if (captchaEnabled)
         {
             String verifyKey = CacheConstants.CAPTCHA_CODE_KEY + StringUtils.nvl(uuid, "");
@@ -156,7 +153,7 @@ public class SysLoginService
             throw new UserPasswordNotMatchException();
         }
         // IP黑名单校验
-        String blackStr = configService.selectConfigByKey("sys.login.blackIPList");
+        String blackStr = selectConfigByKey("sys.login.blackIPList");
         if (IpUtils.isMatchedIp(blackStr, IpUtils.getIpAddr()))
         {
             AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("login.blocked")));
@@ -171,6 +168,48 @@ public class SysLoginService
      */
     public void recordLoginInfo(Long userId)
     {
-        userService.updateLoginInfo(userId, IpUtils.getIpAddr(), DateUtils.getNowDate());
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysUserService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("updateLoginInfo", Long.class, String.class, java.util.Date.class);
+            method.invoke(service, userId, IpUtils.getIpAddr(), DateUtils.getNowDate());
+        } catch (Exception e) {
+            log.error("记录登录信息失败", e);
+        }
+    }
+
+    /**
+     * 获取验证码开关（使用反射避免编译时依赖）
+     * 
+     * @return true开启，false关闭
+     */
+    private boolean selectCaptchaEnabled() {
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysConfigService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("selectCaptchaEnabled");
+            return (Boolean) method.invoke(service);
+        } catch (Exception e) {
+            log.error("获取验证码开关失败", e);
+            return false;
+        }
+    }
+
+    /**
+     * 根据键名查询参数配置信息（使用反射避免编译时依赖）
+     * 
+     * @param configKey 参数键名
+     * @return 参数键值
+     */
+    private String selectConfigByKey(String configKey) {
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysConfigService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("selectConfigByKey", String.class);
+            return (String) method.invoke(service, configKey);
+        } catch (Exception e) {
+            log.error("查询配置失败", e);
+            return null;
+        }
     }
 }

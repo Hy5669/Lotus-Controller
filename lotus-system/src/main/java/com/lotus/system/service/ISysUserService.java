@@ -214,4 +214,32 @@ public interface ISysUserService
      * @return 结果
      */
     public String importUser(List<SysUser> userList, Boolean isUpdateSupport, String operName);
+
+    /**
+     * 统计指定时间范围内新增用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countNewUsers(String startTime, String endTime);
+
+    /**
+     * 统计指定时间范围内活跃用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 用户数量
+     */
+    public long countActiveUsers(String startTime, String endTime);
+
+    /**
+     * 统计指定时间范围内指定状态的用户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param status 状态
+     * @return 用户数量
+     */
+    public long countByStatus(String startTime, String endTime, String status);
 }

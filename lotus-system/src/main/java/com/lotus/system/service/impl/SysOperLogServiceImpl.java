@@ -3,7 +3,7 @@ package com.lotus.system.service.impl;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.lotus.system.domain.SysOperLog;
+import com.lotus.common.core.domain.entity.SysOperLog;
 import com.lotus.system.mapper.SysOperLogMapper;
 import com.lotus.system.service.ISysOperLogService;
 

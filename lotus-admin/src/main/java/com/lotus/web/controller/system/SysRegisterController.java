@@ -8,7 +8,7 @@ import com.lotus.common.core.controller.BaseController;
 import com.lotus.common.core.domain.AjaxResult;
 import com.lotus.common.core.domain.model.RegisterBody;
 import com.lotus.common.utils.StringUtils;
-import com.lotus.framework.web.service.SysRegisterService;
+import com.lotus.system.service.impl.SysRegisterService;
 import com.lotus.system.service.ISysConfigService;
 
 /**

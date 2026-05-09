@@ -1,5 +1,7 @@
 package com.lotus.framework.web.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.lotus.common.constant.CacheConstants;
@@ -14,10 +16,9 @@ import com.lotus.common.utils.DateUtils;
 import com.lotus.common.utils.MessageUtils;
 import com.lotus.common.utils.SecurityUtils;
 import com.lotus.common.utils.StringUtils;
+import com.lotus.common.utils.spring.SpringUtils;
 import com.lotus.framework.manager.AsyncManager;
 import com.lotus.framework.manager.factory.AsyncFactory;
-import com.lotus.system.service.ISysConfigService;
-import com.lotus.system.service.ISysUserService;
 
 /**
  * 注册校验方法
@@ -27,11 +28,7 @@ import com.lotus.system.service.ISysUserService;
 @Component
 public class SysRegisterService
 {
-    @Autowired
-    private ISysUserService userService;
-
-    @Autowired
-    private ISysConfigService configService;
+    private static final Logger log = LoggerFactory.getLogger(SysRegisterService.class);
 
     @Autowired
     private RedisCache redisCache;
@@ -45,8 +42,8 @@ public class SysRegisterService
         SysUser sysUser = new SysUser();
         sysUser.setUserName(username);
 
-        // 验证码开关
-        boolean captchaEnabled = configService.selectCaptchaEnabled();
+        // 验证码开关（使用反射避免编译时依赖）
+        boolean captchaEnabled = selectCaptchaEnabled();
         if (captchaEnabled)
         {
             validateCaptcha(username, registerBody.getCode(), registerBody.getUuid());
@@ -70,7 +67,7 @@ public class SysRegisterService
         {
             msg = "密码长度必须在5到20个字符之间";
         }
-        else if (!userService.checkUserNameUnique(sysUser))
+        else if (!checkUserNameUnique(sysUser))
         {
             msg = "保存用户'" + username + "'失败，注册账号已存在";
         }
@@ -79,7 +76,7 @@ public class SysRegisterService
             sysUser.setNickName(username);
             sysUser.setPwdUpdateDate(DateUtils.getNowDate());
             sysUser.setPassword(SecurityUtils.encryptPassword(password));
-            boolean regFlag = userService.registerUser(sysUser);
+            boolean regFlag = registerUser(sysUser);
             if (!regFlag)
             {
                 msg = "注册失败,请联系系统管理人员";
@@ -112,6 +109,59 @@ public class SysRegisterService
         if (!code.equalsIgnoreCase(captcha))
         {
             throw new CaptchaException();
+        }
+    }
+
+    /**
+     * 获取验证码开关（使用反射避免编译时依赖）
+     * 
+     * @return true开启，false关闭
+     */
+    private boolean selectCaptchaEnabled() {
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysConfigService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("selectCaptchaEnabled");
+            return (Boolean) method.invoke(service);
+        } catch (Exception e) {
+            log.error("获取验证码开关失败", e);
+            return false;
+        }
+    }
+
+    /**
+     * 校验用户名是否唯一（使用反射避免编译时依赖）
+     * 
+     * @param sysUser 用户信息
+     * @return 是否唯一
+     */
+    private boolean checkUserNameUnique(SysUser sysUser) {
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysUserService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("checkUserNameUnique", SysUser.class);
+            return (Boolean) method.invoke(service, sysUser);
+        } catch (Exception e) {
+            log.error("校验用户名是否唯一失败", e);
+            return false;
+        }
+    }
+
+    /**
+     * 注册用户（使用反射避免编译时依赖）
+     * 
+     * @param sysUser 用户信息
+     * @return 是否成功
+     */
+    private boolean registerUser(SysUser sysUser) {
+        try {
+            Class<?> serviceClass = Class.forName("com.lotus.system.service.ISysUserService");
+            Object service = SpringUtils.getBean(serviceClass);
+            java.lang.reflect.Method method = serviceClass.getMethod("registerUser", SysUser.class);
+            return (Boolean) method.invoke(service, sysUser);
+        } catch (Exception e) {
+            log.error("注册用户失败", e);
+            return false;
         }
     }
 }

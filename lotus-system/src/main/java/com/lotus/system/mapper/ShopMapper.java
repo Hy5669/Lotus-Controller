@@ -1,6 +1,7 @@
 package com.lotus.system.mapper;
 
 import java.util.List;
+import org.apache.ibatis.annotations.Param;
 import com.lotus.system.domain.Shop;
 
 /**
@@ -58,4 +59,39 @@ public interface ShopMapper
      * @return 结果
      */
     public int deleteShopByShopIds(Long[] shopIds);
+
+    /**
+     * 统计商户总数
+     * 
+     * @return 商户数量
+     */
+    public long countAllShops();
+
+    /**
+     * 统计指定时间范围内新增商户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 商户数量
+     */
+    public long countNewShops(@Param("startTime") String startTime, @Param("endTime") String endTime);
+
+    /**
+     * 统计指定时间范围内指定状态的商户数
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @param status 状态
+     * @return 商户数量
+     */
+    public long countByStatus(@Param("startTime") String startTime, @Param("endTime") String endTime, @Param("status") String status);
+
+    /**
+     * 获取指定时间范围内商户平均评分
+     * 
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 平均评分
+     */
+    public double getAvgRating(@Param("startTime") String startTime, @Param("endTime") String endTime);
 }

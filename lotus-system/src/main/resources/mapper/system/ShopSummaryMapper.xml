@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lotus.system.mapper.ShopMapper">
+
+    <!-- 商户统计 -->
+    <select id="countAllShops" resultType="long">
+        SELECT COUNT(*) FROM shop WHERE status != 0
+    </select>
+
+    <select id="countNewShops" resultType="long">
+        SELECT COUNT(*) FROM shop 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+    </select>
+
+    <select id="countByStatus" resultType="long">
+        SELECT COUNT(*) FROM shop 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+        AND status = #{status}
+    </select>
+
+    <select id="getAvgRating" resultType="double">
+        SELECT COALESCE(AVG(rating), 0) FROM shop 
+        WHERE create_time >= #{startTime} AND create_time <= #{endTime}
+        AND rating IS NOT NULL
+    </select>
+</mapper>

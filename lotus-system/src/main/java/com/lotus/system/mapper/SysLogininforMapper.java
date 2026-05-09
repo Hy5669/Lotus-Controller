@@ -1,7 +1,7 @@
 package com.lotus.system.mapper;
 
 import java.util.List;
-import com.lotus.system.domain.SysLogininfor;
+import com.lotus.common.core.domain.entity.SysLogininfor;
 
 /**
  * 系统访问日志情况信息 数据层

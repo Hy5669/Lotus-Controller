@@ -1,7 +1,7 @@
 package com.lotus.system.mapper;
 
 import java.util.List;
-import com.lotus.system.domain.SysOperLog;
+import com.lotus.common.core.domain.entity.SysOperLog;
 
 /**
  * 操作日志 数据层
